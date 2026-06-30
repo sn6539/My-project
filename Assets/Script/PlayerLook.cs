@@ -6,10 +6,6 @@ public class Look : MonoBehaviour
     [Header("Cinemachine Reference")]
     [SerializeField] private CinemachinePanTilt panTiltCamera;
 
-    [Header("Rotation Settings")]
-    [Tooltip("ความเร็วในการหันหน้าตามกล้อง")]
-    [SerializeField] private float rotationSpeed = 15f;
-
     void LateUpdate()
     {
         if (panTiltCamera == null) return;

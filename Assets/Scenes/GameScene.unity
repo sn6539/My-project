@@ -965,7 +965,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Look
   panTiltCamera: {fileID: 1946988102}
-  rotationSpeed: 15
 --- !u!1 &1946988094
 GameObject:
   m_ObjectHideFlags: 0
