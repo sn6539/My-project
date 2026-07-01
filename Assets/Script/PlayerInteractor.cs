@@ -4,6 +4,7 @@ using UnityEngine.InputSystem;
 public class PlayerInteractor : MonoBehaviour
 {
     public float interactRadius = 2f;
+    public PlayerFreezeStatus freezeStatus; // ลาก component นี้มาใส่ (อยู่บน GameObject เดียวกัน)
 
     void Update()
     {
@@ -15,6 +16,12 @@ public class PlayerInteractor : MonoBehaviour
 
     void TryInteract()
     {
+        if (freezeStatus.IsFrozen)
+        {
+            Debug.Log("กำลัง Freeze อยู่ ทำอะไรไม่ได้ตอนนี้");
+            return;
+        }
+
         Collider[] hits = Physics.OverlapSphere(transform.position, interactRadius);
 
         foreach (Collider hit in hits)

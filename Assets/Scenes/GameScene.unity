@@ -498,6 +498,50 @@ Transform:
   - {fileID: 1391831958}
   m_Father: {fileID: 1926413967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1357362352
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1357362354}
+  - component: {fileID: 1357362353}
+  m_Layer: 0
+  m_Name: CursorControl
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1357362353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357362352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40bbb3264a6d0ec44a4e2508701cc7ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CursorController
+--- !u!4 &1357362354
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357362352}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.00003, y: 1.00002, z: -0.0001}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1391831953
 GameObject:
   m_ObjectHideFlags: 0
@@ -797,6 +841,7 @@ GameObject:
   - component: {fileID: 1926413974}
   - component: {fileID: 1926413975}
   - component: {fileID: 1926413976}
+  - component: {fileID: 1926413977}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -939,6 +984,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   moveSpeed: 5
   inputActions: {fileID: -944628639613478452, guid: f0e49d65bcf11b847a0bc37eb315f9cc, type: 3}
+  freezeStatus: {fileID: 1926413977}
 --- !u!114 &1926413975
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -952,6 +998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   interactRadius: 1
+  freezeStatus: {fileID: 1926413977}
 --- !u!114 &1926413976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -965,6 +1012,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Look
   panTiltCamera: {fileID: 1946988102}
+--- !u!114 &1926413977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1926413966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb51e65e388221e4e9026300ef5d25e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerFreezeStatus
+  freezeDuration: 3
 --- !u!1 &1946988094
 GameObject:
   m_ObjectHideFlags: 0
@@ -1142,3 +1202,4 @@ SceneRoots:
   - {fileID: 1946988098}
   - {fileID: 174599824}
   - {fileID: 245748829}
+  - {fileID: 1357362354}

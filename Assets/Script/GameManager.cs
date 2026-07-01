@@ -24,11 +24,12 @@ public class GameManager : MonoBehaviour
     public PlayerRole AssignedRole { get; private set; }
 
     public event Action<Gamestate> OnStateChanged;
+    public event Action OnSearcherHit; // คนหาโดนยิง ให้ PlayerFreezeStatus ฟัง
 
     private float hideTimeLimit = 10f;
+    private float searchTimeLimit = 30f;
     private int clothTotal = 10;
     private int clothCollected = 0;
-    private int searcherHP = 3;
     private int clothInventory;
 
     void Awake()
@@ -64,7 +65,7 @@ public class GameManager : MonoBehaviour
                 StartCoroutine(HandleHidePhase());
                 break;
             case Gamestate.SearchPhase:
-                HandleSearchPhase();
+                StartCoroutine(HandleSearchPhase());
                 break;
             case Gamestate.ResultPhase:
                 HandleResultPhase();
@@ -100,9 +101,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    void HandleSearchPhase()
+    IEnumerator HandleSearchPhase()
     {
-        Debug.Log("เริ่มเฟส SearchPhase: คนหาเริ่มค้น");
+        Debug.Log("เริ่มเฟส SearchPhase: มีเวลา " + searchTimeLimit + " วินาที");
+        float timeLeft = searchTimeLimit;
+
+        while (timeLeft > 0 && CurrentState == Gamestate.SearchPhase)
+        {
+            yield return null;
+            timeLeft -= Time.deltaTime;
+        }
+
+        if (CurrentState == Gamestate.SearchPhase)
+        {
+            Debug.Log("หมดเวลาค้นหา! คนซ่อนชนะ");
+            ChangeState(Gamestate.ResultPhase);
+        }
     }
 
     void HandleResultPhase()
@@ -137,15 +151,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void OnSearcherHit()
+    public void NotifySearcherHit()
     {
-        searcherHP--;
-        Debug.Log("คนหาโดนยิง! HP เหลือ: " + searcherHP);
-
-        if (searcherHP <= 0)
-        {
-            ChangeState(Gamestate.ResultPhase);
-        }
+        Debug.Log("คนหาโดนยิง! กำลังแจ้ง freeze...");
+        OnSearcherHit?.Invoke();
     }
 
     public void OnConfirmHideEarly()
